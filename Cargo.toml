@@ -1,0 +1,22 @@
+[package]
+authors = ["BlackDex <black.dex@gmail.com>"]
+name = "example"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+buildtime_bindgen = ["mysqlclient-sys/buildtime_bindgen"]
+bundled = ["mysqlclient-sys/bundled"]
+
+[dependencies]
+mysqlclient-sys = "0.5.2"
+diesel_migrations = "2.3.2"
+diesel = { version = "2.3.10", features = ["mysql", "chrono"], default-features = false}
+chrono = "0.4.45"
+
+[profile.release]
+strip = "none"
+
+[profile.dev]
+strip = "none"

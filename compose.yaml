@@ -1,0 +1,13 @@
+---
+services:
+  mariadb-example:
+    image: docker.io/mariadb:12
+    container_name: mariadb-example
+    network_mode: host
+    # volumes:
+    #   - ./broken-database.sql:/docker-entrypoint-initdb.d/broken-database.sql:ro
+    environment:
+      MARIADB_ROOT_PASSWORD: example
+      MARIADB_PASSWORD: example
+      MARIADB_DATABASE: example
+      MARIADB_USER: example
